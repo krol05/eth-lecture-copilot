@@ -57,7 +57,9 @@ const KNOWN_KEYS = new Set([
   'host_permissions', 'optional_host_permissions', 'web_accessible_resources',
   'options_page', 'options_ui', 'commands', 'content_security_policy',
   'default_locale', 'minimum_chrome_version', 'homepage_url', 'author',
-  'short_name', 'incognito', 'storage', 'declarative_net_request'
+  'short_name', 'incognito', 'storage', 'declarative_net_request',
+  // The Firefox add-on ID. Chrome and Edge ignore this key.
+  'browser_specific_settings'
 ]);
 for (const key of Object.keys(manifest)) {
   if (!KNOWN_KEYS.has(key)) fail(`unrecognised manifest key: "${key}"`);
