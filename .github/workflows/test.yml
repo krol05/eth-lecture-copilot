@@ -15,7 +15,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: package-lock.json
 
@@ -36,6 +36,18 @@ jobs:
       - name: Unit tests with coverage
         run: npm run test:coverage
 
+      # The source folder still loads unpacked in Chrome as it is. These
+      # three builds only prove the optional Extension.js output for each
+      # browser still compiles.
+      - name: Build for Chrome
+        run: npm run build
+
+      - name: Build for Firefox
+        run: npm run build:firefox
+
+      - name: Build for Edge
+        run: npm run build:edge
+
   # Kept separate: it downloads a browser, so a lint or unit failure reports
   # in seconds rather than waiting behind it.
   smoke:
@@ -46,7 +58,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: package-lock.json
 
