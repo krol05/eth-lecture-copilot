@@ -3,6 +3,12 @@
   "private": true,
   "description": "Chrome extension tests (Jest); extension itself has no build step",
   "scripts": {
+    "dev": "extension dev",
+    "dev:firefox": "extension dev --browser=firefox",
+    "dev:edge": "extension dev --browser=edge",
+    "build": "extension build --browser=chrome",
+    "build:firefox": "extension build --browser=firefox",
+    "build:edge": "extension build --browser=edge",
     "test": "jest",
     "test:watch": "jest --watch",
     "lint": "eslint .",
@@ -41,12 +47,16 @@
       "/tests/e2e/"
     ]
   },
+  "extension": {
+    "telemetry": false
+  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.63.0",
     "@types/chrome": "^0.2.8",
     "acorn": "^8.15.0",
     "eslint": "^10.9.0",
+    "extension": "4.5.2",
     "globals": "^17.11.0",
     "jest": "^29.7.0",
     "jest-environment-jsdom": "^30.5.1",

@@ -15,3 +15,7 @@ playwright-report/
 # Agent-facing notes — kept local, like docs/refactor-plan.md
 AGENTS.md
 docs/testing.md
+
+# Extension.js local session state
+.extension-js
+dist/
